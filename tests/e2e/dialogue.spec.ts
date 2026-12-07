@@ -14,6 +14,13 @@ test.describe('dialogue cycle', () => {
     await configureService(page)
     await startConversation(page)
     await expectPartnerLine(page, 'Hello! Nice to meet you.')
+
+    // The composer is a foreign-language field: no spell checking or autocorrection, and the
+    // session's target language as context (iOS uses it to pick the keyboard layout).
+    const input = page.getByTestId('dialogue-input')
+    await expect(input).toHaveAttribute('spellcheck', 'false')
+    await expect(input).toHaveAttribute('autocorrect', 'off')
+    await expect(input).toHaveAttribute('lang', 'en')
   })
 
   test('sends an answer and shows the feedback block with badge and correction', async ({
