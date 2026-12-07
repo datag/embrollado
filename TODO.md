@@ -30,7 +30,8 @@ Offene Punkte, nach Themen gruppiert.
 - [ ] Eingabe-Hilfe (Button-Zeile) für Akzente und Zeichen wie ¿ und ¡
 - [ ] Eingabe-Hilfe für eine Gap/Lücke `???`
 - [ ] Emoji für Stimmungen/Mimik?
-- [ ] HTML5-Attribut für Input-Sprache?
+- [x] HTML5-Attribut für Input-Sprache? (ja: `lang` am Konversations-Input setzt die Sprachkontext inkl. iOS-Tastaturauswahl — 7a22f56)
+- [x] HTML5-Attribut für Deaktivierung von Rechtschreibprüfung. (`spellcheck="false"` + `autocorrect="off"` am Konversations-Input — 7a22f56)
 - [x] Untersuchen; möglicher BUG: Situation/Persona und auch User-Kontext ist für eine Konversation fix. Auch wenn sich zwischenzeitlich z.B. die Infos zum User geändert haben, muss die Konversation stets mit den urspünglichen Settings laufen. Sicherstellen, dass die Settings nicht live herausgezogen werden, sondern direkt an den Metadaten der Konversation inkl. Persistenz stecken. Andere Settings wie z.B. Modell etc. sollen hingegen live herangezogen werden.
   - Bestätigt: der System-Prompt wurde live aus `useSettings()` gebaut — bei jedem `load()` (also
     bei jedem Reload) neu, also mit dem Profil von _jetzt_ statt dem von damals (FR-065/T136). Der
@@ -46,6 +47,7 @@ Offene Punkte, nach Themen gruppiert.
     bewusst offen — siehe D15 in `research.md`.
 - [x] Bei AI-Response-Fehler die eigene Nachricht nicht 2x anhängen. Schien passiert zu sein "Du wiederholst aber exakt deinen vorherigen Satz"
 - [ ] Für Token-Cache erwägen, die Hinweise "The learner answered — this is the answer you assess:" und "Earlier in the conversation the learner said (already assessed …):" nicht mit aufzunehmen, sondern über die Regel "nur letzte Message". Prüfen, ob sich das negativ auf das Bewertungsverhalten ausübt.
+- [ ] Mini-Tool: Kurze Frage an AI zu Rechtschreibung/Grammatik/Vokablar stellen, die nicht ins Gespräch eingeht. Kontext ist das bisherige Gespräch/Situation.
 
 ### Darstellung
 
